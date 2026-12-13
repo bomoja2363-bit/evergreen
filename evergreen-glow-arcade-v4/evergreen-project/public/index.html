@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evergreen</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand-mini"><span class="leaf">✳</span><b>evergreen</b></div>
+  <div class="nav-controls"><button id="back" title="Back">‹</button><button id="forward" title="Forward">›</button><button id="reload" title="Reload">↻</button><button id="home" title="Home">⌂</button></div>
+  <form id="addressForm" class="address"><span>⌕</span><input id="addressInput" placeholder="Search the web or enter an address" autocomplete="off"><button aria-label="Go">↵</button></form>
+  <div class="top-actions"><button id="bookmark" title="Bookmark this page">☆</button><button id="newTab" title="New tab">＋</button><button id="menu" title="Menu">•••</button></div>
+</header>
+<div class="tabstrip" id="tabstrip"></div>
+<aside class="sidebar" id="sidebar">
+  <button class="collapse" id="collapse" title="Collapse sidebar">☰</button>
+  <div class="side-label">YOUR SPACE</div>
+  <button class="side-link active" data-page="home"><span>⌂</span><b>Home</b></button>
+  <div class="side-label">DISCOVER</div>
+  <button class="side-link" data-category="Games"><span>▣</span><b>Games</b></button>
+  <button class="side-link" data-category="Music"><span>♫</span><b>Music</b></button>
+  <button class="side-link" data-category="Movies"><span>▰</span><b>Movies & TV</b></button>
+  <button class="side-link" data-category="AI"><span>✧</span><b>AI tools</b></button>
+  <button class="side-link" data-category="Shop"><span>◇</span><b>Shop</b></button>
+  <button class="side-link" data-category="Social"><span>◉</span><b>Social</b></button>
+  <div class="side-label">LIBRARY</div>
+  <button class="side-link" data-page="bookmarks"><span>☆</span><b>Bookmarks</b></button>
+  <button class="side-link" data-page="history"><span>◷</span><b>History</b></button>
+  <div class="sidebar-bottom"><button class="side-link" id="settings"><span>⚙</span><b>Settings</b></button><div class="profile-chip"><span class="avatar">E</span><span class="profile-name">Evergreen user</span></div></div>
+</aside>
+<main class="main" id="main">
+  <section id="homePage" class="home-page">
+    <div class="hero"><div class="hero-mark"><span class="hero-spark">✳</span><span class="brand-word">evergreen</span></div><p>A calmer corner of the internet.</p>
+      <form id="heroForm" class="hero-search"><span>⌕</span><input id="heroInput" placeholder="What are you looking for?" autocomplete="off"><button>Search</button></form>
+    </div>
+    <div class="section-head"><div><small>YOUR INTERNET, ORGANIZED</small><h2>Explore your world</h2></div><span class="online-dot">● READY TO EXPLORE</span></div>
+    <div class="app-grid">
+      <button class="app-card games" data-category="Games"><span class="app-icon">▣</span><strong>Games</strong><small>Play something new</small><i>Explore ↗</i></button>
+      <button class="app-card music" data-category="Music"><span class="app-icon">♫</span><strong>Music</strong><small>Find your next sound</small><i>Listen ↗</i></button>
+      <button class="app-card movies" data-category="Movies"><span class="app-icon">▰</span><strong>Movies & TV</strong><small>Watch and discover</small><i>Discover ↗</i></button>
+      <button class="app-card ai" data-category="AI"><span class="app-icon">✧</span><strong>AI tools</strong><small>Create, learn, explore</small><i>Explore ↗</i></button>
+      <button class="app-card shop" data-category="Shop"><span class="app-icon">◇</span><strong>Shop</strong><small>Evergreen customizations</small><i>Browse ↗</i></button>
+      <button class="app-card social" data-category="Social"><span class="app-icon">◉</span><strong>Social</strong><small>Chat inside Evergreen</small><i>Connect ↗</i></button>
+    </div>
+    <div class="home-bottom"><div><b>Built around you.</b><span>Your shortcuts, your tabs, your space.</span></div><div class="quick-links"><button data-url="https://www.wikipedia.org">Wikipedia</button><button data-url="https://www.youtube.com">YouTube</button><button data-url="https://www.google.com">Google</button></div></div>
+  </section>
+  <section id="categoryPage" class="category-page hidden"><div class="page-heading"><div><small>EVERGREEN COLLECTION</small><h1 id="categoryTitle">Games</h1><p id="categoryDescription">A hand-picked place to start.</p></div><button id="backHome">← Home</button></div><div class="service-grid" id="serviceGrid"></div></section>
+  <section id="libraryPage" class="category-page hidden"><div class="page-heading"><div><small>YOUR LIBRARY</small><h1 id="libraryTitle">Bookmarks</h1><p>Places you saved for later.</p></div></div><div class="service-grid" id="libraryGrid"></div></section>
+  <section id="settingsPage" class="category-page hidden"><div class="page-heading"><div><small>PREFERENCES</small><h1>Settings</h1><p>Make Evergreen feel like yours.</p></div></div><div class="settings-card"><h3>Browsing</h3><p>Websites open inside Evergreen using its built-in Chromium browser engine. Some services may still restrict access or require sign-in.</p><button id="clearHistory">Clear local history</button></div></section>
+</main>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>

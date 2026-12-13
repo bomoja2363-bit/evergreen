@@ -1,0 +1,9 @@
+{
+  "name": "evergreen-browser",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Evergreen desktop browser and portal",
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^35.0.0" }
+}
