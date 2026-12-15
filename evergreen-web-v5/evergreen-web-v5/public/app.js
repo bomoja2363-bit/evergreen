@@ -323,7 +323,6 @@ async function buyShopItem(id){const item=shopItems.find(x=>x.id===id);if(!item)
 
 // ---------------------------- PROFILE --------------------------------------
 function renderProfile(){if(!me)return;loadOwnerClaimPanel();const cos=me.cosmetics||{};$('#profileDisplay').value=me.displayName||me.username;$('#profileBio').value=me.bio||'';$('#profileAvatar').value=me.avatarUrl||'';$('#profileBanner').value=me.bannerUrl||'';const effect=cos.nameEffect==='rainbow'?'name-rainbow':cos.nameEffect==='shimmer'?'name-shimmer':cos.nameEffect==='glow'?'name-glow':'';const color=effect?'':esc(cos.nameColor||'#b6e8c2');const avatar=me.avatarUrl?`<img src="${esc(me.avatarUrl)}" alt="">`:esc((me.displayName||me.username).slice(0,1).toUpperCase());const banner=me.bannerUrl?`<img src="${esc(me.bannerUrl)}" alt="">`:'';$('#profilePreview').innerHTML=`<div class="profile-banner">${banner}</div><div class="profile-details"><span class="profile-pet">${esc(cos.pet||'')}</span><div class="profile-avatar">${avatar}</div><h2 class="${effect}" style="color:${color}">${esc(me.displayName||me.username)}</h2>${cos.title?`<div class="profile-title" style="color:${esc(cos.titleColor)}">${esc(cos.title)}</div>`:''}<div class="muted tiny">@${esc(me.username)} · ${esc(me.role)}</div><p>${esc(me.bio||'This member has not added a bio yet.')}</p><div class="muted tiny">✦ ${me.coins} coins · ♨ ${me.streak}-day streak · ❄ ${me.streakFreezes} freezes</div></div>`;}
-async function 
 async function loadOwnerClaimPanel() {
   const mount = $('#ownerClaimMount');
   if (!mount || !me) return;
