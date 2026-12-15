@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08110c"><meta name="description" content="Evergreen Glow — your community, arcade, music and creative space.">
+  <title>Evergreen — Your world, growing together</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Evergreen home"><span class="brand-icon">✳</span><span>evergreen</span><em>GLOW</em></a>
+    <div class="top-center"><span class="live-dot"></span><span id="topStatus">Your corner of the internet</span></div>
+    <div class="top-right"><div class="coin-pill">✦ <b id="topCoins">—</b></div><button class="icon-btn" id="topProfile" title="Profile">☺</button><button class="btn btn-ghost btn-small" id="authButton">Sign in</button></div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-top"><div class="side-kicker">YOUR SPACE</div><button class="nav-link active" data-page="home"><span>⌂</span>Home</button></div>
+      <div class="side-kicker">DISCOVER</div>
+      <button class="nav-link" data-page="games"><span>▦</span>Arcade</button>
+      <button class="nav-link" data-page="music"><span>♫</span>Music</button>
+      <button class="nav-link" data-page="cinema"><span>▣</span>Movies & TV</button>
+      <button class="nav-link" data-page="ai"><span>✧</span>Evergreen AI</button>
+      <div class="side-kicker">COMMUNITY</div>
+      <button class="nav-link" data-page="chat"><span>◉</span>Live chat <i class="nav-live">LIVE</i></button>
+      <button class="nav-link" data-page="quests"><span>⚑</span>Quests & streak</button>
+      <button class="nav-link" data-page="shop"><span>◇</span>Glow shop</button>
+      <button class="nav-link" data-page="profile"><span>☺</span>My profile</button>
+      <button class="nav-link hidden" id="staffNav" data-page="staff"><span>♜</span>Staff dashboard</button>
+      <div class="sidebar-bottom"><div class="side-note">A calmer corner of the internet.</div><div class="sidebar-user" id="sidebarUser"><div class="avatar">E</div><div><b>Guest</b><small>Sign in to join in</small></div></div></div>
+    </aside>
+    <main class="main-content" id="mainContent">
+      <section class="page active" id="page-home">
+        <div class="welcome-hero">
+          <div class="eyebrow"><span class="live-dot"></span> YOUR COMMUNITY IS GROWING</div>
+          <h1>Your world,<br><span>growing together.</span></h1>
+          <p>Play something, find your next favourite song, meet people and make this space yours.</p>
+          <div class="hero-actions"><button class="btn btn-primary" data-go="games">Explore the arcade <span>→</span></button><button class="btn btn-soft" data-go="chat">Join the conversation</button></div>
+          <div class="hero-decoration"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="hero-spark">✳</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><span class="stat-icon">✦</span><div><small>YOUR COINS</small><b id="homeCoins">—</b></div></div>
+          <div class="stat-card"><span class="stat-icon">♨</span><div><small>LOGIN STREAK</small><b id="homeStreak">— days</b></div></div>
+          <div class="stat-card"><span class="stat-icon">❄</span><div><small>STREAK FREEZES</small><b id="homeFreezes">— ready</b></div></div>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">PICK YOUR NEXT ADVENTURE</div><h2>Explore Evergreen</h2></div><span class="muted">A little bit of everything.</span></div>
+        <div class="feature-grid">
+          <button class="feature-card feature-games" data-go="games"><span class="feature-symbol">▦</span><strong>Evergreen Arcade</strong><small>Classic games, fresh challenges and new high scores.</small><i>Play now ↗</i></button>
+          <button class="feature-card feature-music" data-go="music"><span class="feature-symbol">♫</span><strong>Evergreen Music</strong><small>Search tracks, build playlists and find your sound.</small><i>Listen now ↗</i></button>
+          <button class="feature-card feature-social" data-go="chat"><span class="feature-symbol">◉</span><strong>Community chat</strong><small>Real-time conversations across shared channels.</small><i>Say hello ↗</i></button>
+          <button class="feature-card feature-shop" data-go="shop"><span class="feature-symbol">◇</span><strong>Glow shop</strong><small>Backgrounds, name effects, pets and more.</small><i>Make it yours ↗</i></button>
+        </div>
+        <div class="section-head compact"><div><div class="eyebrow">TODAY'S CHALLENGES</div><h2>Quick quests</h2></div><button class="text-button" data-go="quests">View all quests →</button></div>
+        <div class="quest-preview" id="homeQuests"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+      </section>
+
+      <section class="page" id="page-games">
+        <div class="page-intro"><div class="eyebrow">EVERGREEN ARCADE</div><h1>Press play.</h1><p>Recognizable classics, playable right here. Finish a game to progress your daily quest.</p></div>
+        <div class="toolbar"><input id="gameSearch" class="search-input" placeholder="Search games…"><div class="filter-pills" id="gameFilters"><button class="pill active" data-filter="All">All</button><button class="pill" data-filter="Arcade">Arcade</button><button class="pill" data-filter="Puzzle">Puzzle</button><button class="pill" data-filter="Strategy">Strategy</button></div></div>
+        <div class="games-grid" id="gamesGrid"></div>
+        <div class="game-modal hidden" id="gameModal"><div class="game-panel"><div class="game-panel-head"><div><div class="eyebrow">NOW PLAYING</div><h2 id="gameModalTitle">Game</h2></div><button class="icon-btn" id="closeGame">×</button></div><div id="gameMount" class="game-mount"></div></div></div>
+      </section>
+
+      <section class="page" id="page-music">
+        <div class="page-intro"><div class="eyebrow">YOUR SOUNDTRACK</div><h1>Evergreen Music.</h1><p>Search YouTube's music catalogue and play eligible tracks with its official embedded player.</p></div>
+        <div class="music-layout">
+          <div class="music-main glass-panel"><form id="musicSearchForm" class="search-row"><input id="musicSearch" class="search-input" placeholder="Search any song, artist or album…"><button class="btn btn-primary">Search</button></form><div id="musicStatus" class="muted small-gap">Search for a song to get started.</div><div id="musicResults" class="music-results"></div></div>
+          <aside class="playlist-panel glass-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR LIBRARY</div><h3>Playlists</h3></div><button class="round-plus" id="newPlaylist">+</button></div><div id="playlistList" class="playlist-list"><p class="muted">Sign in to save playlists.</p></div><div class="now-playing" id="nowPlaying"><div class="now-art">♫</div><b>Nothing playing</b><small>Choose a track to start</small></div></aside>
+        </div>
+        <div class="player-frame hidden" id="musicPlayerWrap"><div class="player-label"><span class="live-dot"></span> NOW PLAYING IN EVERGREEN</div><div class="video-frame" id="musicPlayer"></div></div>
+      </section>
+
+      <section class="page" id="page-cinema">
+        <div class="page-intro"><div class="eyebrow">EVERGREEN CINEMA</div><h1>Find a film.</h1><p>Search public-domain and openly available films from Internet Archive. Availability and reuse rights vary by title.</p></div>
+        <div class="cinema-search glass-panel"><form id="cinemaSearchForm" class="search-row"><input id="cinemaSearch" class="search-input" placeholder="Search classic films, animation, documentaries…"><button class="btn btn-primary">Search films</button></form><div class="muted" id="cinemaStatus">Explore freely available film collections.</div><div class="film-grid" id="filmGrid"></div></div>
+        <div class="player-frame hidden" id="cinemaPlayerWrap"><div class="player-label">NOW PLAYING <span id="cinemaTitle"></span></div><div class="video-frame" id="cinemaPlayer"></div></div>
+      </section>
+
+      <section class="page" id="page-ai">
+        <div class="page-intro"><div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h1>Meet Evergreen AI.</h1><p>Ask questions, brainstorm, learn something or work through an idea.</p></div>
+        <div class="ai-shell glass-panel"><div class="ai-top"><div class="ai-avatar">✧</div><div><b>Evergreen AI</b><small><span class="live-dot"></span> Ready when you are</small></div><button class="text-button" id="clearAI">Clear chat</button></div><div class="ai-messages" id="aiMessages"><div class="ai-welcome"><div class="ai-big-icon">✧</div><h2>What are we figuring out today?</h2><p>I'm here to help you think, create and explore.</p><div class="prompt-chips"><button>Give me a game idea</button><button>Help me make a playlist</button><button>Explain something simply</button></div></div></div><form id="aiForm" class="ai-composer"><textarea id="aiInput" rows="1" placeholder="Message Evergreen AI…"></textarea><button class="btn btn-primary">Send ↑</button></form><small class="muted ai-footnote">AI replies require an administrator to configure a provider key on the server.</small></div>
+      </section>
+
+      <section class="page" id="page-chat">
+        <div class="page-intro page-intro-row"><div><div class="eyebrow">THE COMMUNITY ROOM</div><h1>Stay connected.</h1><p>Live conversations, shared with everyone online.</p></div><span class="online-label"><span class="live-dot"></span> LIVE CHAT</span></div>
+        <div class="chat-shell glass-panel"><aside class="chat-channels"><div class="eyebrow">CHANNELS</div><button class="channel active" data-channel="general"># <span>general</span></button><button class="channel" data-channel="games"># <span>games</span></button><button class="channel" data-channel="music"># <span>music</span></button><button class="channel" data-channel="movies"># <span>movies</span></button><button class="channel" data-channel="help"># <span>help</span></button><div class="channel-note">Be kind. Keep it fun. 💚</div></aside><div class="chat-main"><div class="chat-header"><div><b id="chatChannelTitle"># general</b><small id="chatOnlineCount">Messages update live</small></div><span class="online-label"><span class="live-dot"></span> CONNECTED</span></div><div class="chat-messages" id="chatMessages"><div class="empty-state">Sign in to join the conversation.</div></div><form id="chatForm" class="chat-composer"><input id="chatInput" maxlength="1500" placeholder="Message #general…"><button class="btn btn-primary">Send</button></form></div></div>
+      </section>
+
+      <section class="page" id="page-quests">
+        <div class="page-intro"><div class="eyebrow">SHOW UP, LEVEL UP</div><h1>Your streak & quests.</h1><p>Check in, complete little challenges and earn coins along the way.</p></div>
+        <div class="streak-hero glass-panel"><div class="streak-flame">♨</div><div><div class="eyebrow">CURRENT LOGIN STREAK</div><div class="streak-number" id="streakCount">0 <small>days</small></div><p id="streakCopy">Log in daily to keep your streak going.</p></div><div class="freeze-bubble"><span>❄</span><b id="freezeCount">0</b><small>freezes ready</small></div></div>
+        <div class="section-head"><div><div class="eyebrow">DAILY MISSIONS</div><h2>Earn your coins</h2></div><span class="muted">Resets every day (UTC).</span></div>
+        <div class="quest-list" id="questList"></div>
+        <div class="info-note">Your streak freeze is used automatically to protect one missed day when you return. It does not need to be activated manually. A freeze cannot cover multiple missed days.</div><div class="section-head"><div><div class="eyebrow">COMMUNITY EVENTS</div><h2>Coin giveaways</h2></div></div><div id="giveawayList" class="giveaway-list"><p class="muted">Loading giveaways…</p></div>
+      </section>
+
+      <section class="page" id="page-shop">
+        <div class="page-intro"><div class="eyebrow">MAKE YOUR SPACE YOURS</div><h1>The Glow shop.</h1><p>Spend coins on profile details, playful effects and custom looks.</p></div>
+        <div class="shop-balance"><span>✦</span><div><small>YOUR COIN BALANCE</small><b id="shopCoins">0</b></div><button class="btn btn-soft" data-go="quests">Earn more coins</button></div>
+        <div class="filter-pills shop-filters" id="shopFilters"><button class="pill active" data-shop-filter="all">All items</button><button class="pill" data-shop-filter="background">Animated backgrounds</button><button class="pill" data-shop-filter="nameColor">Name colours</button><button class="pill" data-shop-filter="nameEffect">Name effects</button><button class="pill" data-shop-filter="title">Titles</button><button class="pill" data-shop-filter="titleColor">Title colours</button><button class="pill" data-shop-filter="cursor">Cursors</button><button class="pill" data-shop-filter="pet">Pets</button><button class="pill" data-shop-filter="streakFreeze">Streak freezes</button></div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow">YOUR EVERGREEN IDENTITY</div><h1>Your profile.</h1><p>Choose how people see you around Evergreen.</p></div>
+        <div class="profile-layout"><div class="profile-preview glass-panel" id="profilePreview"></div><form id="profileForm" class="glass-panel profile-form"><div class="eyebrow">PROFILE DETAILS</div><label>Display name<input id="profileDisplay" maxlength="32" placeholder="Your display name"></label><label>About you<textarea id="profileBio" maxlength="240" rows="4" placeholder="A little about yourself…"></textarea></label><label>Profile picture URL (HTTPS)<input id="profileAvatar" type="url" placeholder="https://…"></label><label>Banner image URL (HTTPS)<input id="profileBanner" type="url" placeholder="https://…"></label><button class="btn btn-primary">Save profile</button><p class="muted tiny">Name colours, effects, titles, cursors and pets are equipped from the shop.</p><div id="ownerClaimMount"></div></form></div>
+      </section>
+
+      <section class="page" id="page-staff">
+        <div class="page-intro"><div class="eyebrow">EVERGREEN OPERATIONS</div><h1>Staff dashboard.</h1><p>Moderation, roles, rewards and community management.</p></div>
+        <div class="staff-tabs"><button class="pill active" data-staff-tab="users">Members</button><button class="pill" data-staff-tab="roles">Roles</button><button class="pill" data-staff-tab="giveaways">Giveaways</button><button class="pill" data-staff-tab="logs">Audit log</button><button class="pill" data-staff-tab="owner">Owner setup</button></div>
+        <div class="staff-content" id="staffContent"></div>
+      </section>
+    </main>
+  </div>
+  <footer class="footer"><span>✳ EVERGREEN GLOW</span><span>Made for the moments in between.</span><span id="footerVersion">WEB EDITION · V5</span></footer>
+
+  <div class="modal-backdrop hidden" id="authModal"><div class="auth-card"><button class="modal-close" id="closeAuth">×</button><div class="brand auth-brand"><span class="brand-icon">✳</span><span>evergreen</span><em>GLOW</em></div><div class="auth-tabs"><button class="active" data-auth-tab="login">Sign in</button><button data-auth-tab="register">Create account</button></div><form id="loginForm" class="auth-form"><label>Username or email<input name="identity" required autocomplete="username" placeholder="Your username"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn btn-primary full">Sign in to Evergreen</button></form><form id="registerForm" class="auth-form hidden"><label>Username<input name="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" placeholder="3–24 letters, numbers or underscores"></label><label>Email <small>(optional)</small><input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="At least 10 characters"></label><button class="btn btn-primary full">Create my account</button></form><p class="auth-message" id="authMessage"></p><small class="muted">By joining, you agree to be respectful and follow the community rules.</small></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body>
+</html>
