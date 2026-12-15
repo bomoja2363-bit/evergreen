@@ -323,7 +323,75 @@ async function buyShopItem(id){const item=shopItems.find(x=>x.id===id);if(!item)
 
 // ---------------------------- PROFILE --------------------------------------
 function renderProfile(){if(!me)return;loadOwnerClaimPanel();const cos=me.cosmetics||{};$('#profileDisplay').value=me.displayName||me.username;$('#profileBio').value=me.bio||'';$('#profileAvatar').value=me.avatarUrl||'';$('#profileBanner').value=me.bannerUrl||'';const effect=cos.nameEffect==='rainbow'?'name-rainbow':cos.nameEffect==='shimmer'?'name-shimmer':cos.nameEffect==='glow'?'name-glow':'';const color=effect?'':esc(cos.nameColor||'#b6e8c2');const avatar=me.avatarUrl?`<img src="${esc(me.avatarUrl)}" alt="">`:esc((me.displayName||me.username).slice(0,1).toUpperCase());const banner=me.bannerUrl?`<img src="${esc(me.bannerUrl)}" alt="">`:'';$('#profilePreview').innerHTML=`<div class="profile-banner">${banner}</div><div class="profile-details"><span class="profile-pet">${esc(cos.pet||'')}</span><div class="profile-avatar">${avatar}</div><h2 class="${effect}" style="color:${color}">${esc(me.displayName||me.username)}</h2>${cos.title?`<div class="profile-title" style="color:${esc(cos.titleColor)}">${esc(cos.title)}</div>`:''}<div class="muted tiny">@${esc(me.username)} · ${esc(me.role)}</div><p>${esc(me.bio||'This member has not added a bio yet.')}</p><div class="muted tiny">✦ ${me.coins} coins · ♨ ${me.streak}-day streak · ❄ ${me.streakFreezes} freezes</div></div>`;}
-async function loadOwnerClaimPanel(){try{const state=await api('/api/staff/claim-status');if(!state.enabled||state.claimed||me.role==='OWNER'){$('#ownerClaimMount').innerHTML='';return;}$('#ownerClaimMount').innerHTML='<div class="owner-claim" style="margin-top:14px"><h3>Evergreen owner setup</h3><p>Enter the one-time setup code you configured in your hosting environment. The first successful claim becomes the protected Owner account.</p><form id="profileOwnerClaim" class="staff-form"><label>Owner setup code<input name="code" type="password" required></label><button class="btn btn-primary">Claim Owner</button></form></div>';$('#profileOwnerClaim').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);try{const result=await api('/api/owner/claim',{method:'POST',body:{code:f.get('code')}});setUser(result.user);await refreshMe();toast(result.message);$('#ownerClaimMount').innerHTML='';go('staff');}catch(err){toast(err.message);}};}catch{$('#ownerClaimMount').innerHTML='';}}
+async function 
+async function loadOwnerClaimPanel() {
+  const mount = $('#ownerClaimMount');
+  if (!mount || !me) return;
+
+  mount.innerHTML = '';
+
+  try {
+    const state = await api('/api/staff/claim-status');
+
+    if (!state.enabled || state.claimed || me.role === 'OWNER') {
+      return;
+    }
+
+    mount.innerHTML = `
+      <div class="owner-claim" style="margin-top:14px">
+        <h3>Claim your Evergreen Owner account 👑</h3>
+        <p>Enter your one-time Owner setup code.</p>
+        <label>
+          Owner setup code
+          <input id="ownerSetupCode" type="password"
+            autocomplete="off" placeholder="Enter your private code">
+        </label>
+        <button id="claimOwnerButton" class="btn btn-primary"
+          type="button">Claim Owner</button>
+      </div>
+    `;
+
+    const input = $('#ownerSetupCode');
+    const button = $('#claimOwnerButton');
+
+    button.addEventListener('click', async () => {
+      const code = input.value.trim();
+
+      if (!code) {
+        toast('Enter your Owner setup code first.');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Claiming Owner...';
+
+      try {
+        const result = await api('/api/owner/claim', {
+          method: 'POST',
+          body: { code }
+        });
+
+        setUser(result.user);
+        await refreshMe();
+        mount.innerHTML = '';
+        toast('YOU ARE NOW THE EVERGREEN OWNER! 👑');
+        go('staff');
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = 'Claim Owner';
+        }
+      }
+    });
+  } catch (err) {
+    console.error('Owner setup panel error:', err);
+    mount.innerHTML =
+      '<p class="muted">Could not load Owner setup. Please refresh.</p>';
+  }
+}
+
 $('#profileForm').onsubmit=async e=>{e.preventDefault();try{const result=await api('/api/profile',{method:'PATCH',body:{displayName:$('#profileDisplay').value,bio:$('#profileBio').value}});setUser(result.user);renderProfile();toast('Profile updated!');}catch(err){toast(err.message);}};
 
 // ---------------------------- STAFF DASHBOARD ------------------------------
